@@ -1,0 +1,16 @@
+LICENSE
+MANIFEST.in
+README.md
+setup.cfg
+setup.py
+netbox_netcloud/__init__.py
+netbox_netcloud/netcloud.py
+netbox_netcloud/template_content.py
+netbox_netcloud/version.py
+netbox_netcloud.egg-info/PKG-INFO
+netbox_netcloud.egg-info/SOURCES.txt
+netbox_netcloud.egg-info/dependency_links.txt
+netbox_netcloud.egg-info/top_level.txt
+netbox_netcloud/templates/tenant_netcloud_box.html
+netbox_netcloud/templatetags/__init__.py
+netbox_netcloud/templatetags/netcloud.py

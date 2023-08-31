@@ -1,0 +1,9 @@
+Metadata-Version: 2.1
+Name: netbox-netcloud
+Version: 0.0.1
+Summary: Netbox Plugin to show Cradlepoint Netcloud information in Netbox.
+Home-page: https://github.com/
+Author: Eric Krichbaum
+Author-email: eric@telic.us
+License: GNU GENERAL PUBLIC LICENSE
+License-File: LICENSE

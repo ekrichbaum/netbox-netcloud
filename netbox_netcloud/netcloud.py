@@ -14,7 +14,7 @@ def next_url(resp):
 
 
 def get_netclouddata(account: str, api_id: str, api_key: str):
-    """Fetches data from sdwawn using orchestrator and token."""
+    """Fetches data from netcloud."""
     retval = type('netcloud', (), {})()
     url = 'https://www.cradlepointecm.com/api/v2/accounts/?name__in=%s' % account
     headers = {

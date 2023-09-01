@@ -1,6 +1,6 @@
-# VMWare SASE Status in NetBox
+# Cradlepoint Netcloud Status in NetBox
 
-Plugin to show VMWare SASE status in NetBox on the tenant page.
+Plugin to show Cradlepoint Netcloud status in NetBox on the tenant page.
 
 ![Preview](docs/images/preview.png)
 

@@ -13,8 +13,8 @@
             {% for device in netcloud.devices %}
             <tr>
                 <td>{{ device.name }}</td>
-                <td>{{ device.full_product_name }}</td>
-                <td>{{ device.serial_number }}</td>
+                <td>{{ device.device_type }}</td>
+                <td>{{ device.serial }}</td>
                 <td><span class="badge bg-{{ device.state|netcloud_devicestate_color }}">{{ device.state }}</span></td>
                 <td>
                         {% if device.devicematch == "Device exists" %}

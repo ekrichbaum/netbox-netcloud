@@ -49,6 +49,12 @@ def get_netclouddata(account: str, api_id: str, api_key: str):
     data = json.loads(req.text, object_hook=lambda d: Namespace(**d))
 
     for device in data.data:
+        #
+        # copy some fields to more netboxy fields
+        device.serial = device.serial_number
+        device.device_type = device.full_product_name
+        # this will make tables, etc. more standard later
+        #
         try:
             d = Device.objects.get(serial=device.serial_number)
             device.devicematch="Device exists"

@@ -43,20 +43,29 @@ def get_netclouddata(account: str, api_id: str, api_key: str):
 
     url = 'https://www.cradlepointecm.com/api/v2/routers/?limit=500&account__in=%s' % device_account_list
     # Get routers from list of accounts
+    t=""
     while url:
         req = requests.get(url, headers=headers)
         routers_resp = req.json()
         # Get URL for next set of resources
         url = routers_resp['meta']['next']
+        if not t:
+            data = json.loads(req.text, object_hook=lambda d: Namespace(**d))
+            realdata = data.data
+            t = req.text
+            # the first round
+        else:
+            datatwo = json.loads(req.text, object_hook=lambda d: Namespace(**d))
+            for e in datatwo.data:
+                realdata.append(e)
 
     retval.error = ""
-    data = json.loads(req.text, object_hook=lambda d: Namespace(**d))
     # Check for Valid response object (or errors value)
     if hasattr(resp, 'errors'):
         retval.error = resp.errors[0]
         retval.devices=[]
     else:
-        for device in data.data:
+        for device in realdata:
             #
             # copy some fields to more netboxy fields
             device.serial = device.serial_number

@@ -1,7 +1,6 @@
 import re
 
 from netbox.plugins import PluginTemplateExtension  # pylint: disable=import-error
-
 from . import netcloud
 
 class NetcloudStatus(PluginTemplateExtension):
@@ -30,7 +29,7 @@ class NetcloudStatus(PluginTemplateExtension):
         return self.render("tenant_netcloud_box.html", extra_context=extra_context)
 
 class NetcloudStatusTenant(NetcloudStatus):
-    model = "tenancy.tenant"
+    models = ("tenancy.tenant", )
 
 template_extensions = [  # pylint: disable=invalid-name
     NetcloudStatusTenant,
